@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Folders Tab Mockup — Geist + Apple Style</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: #060608;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 24px 48px;
+}
+
+h2 {
+  font-size: 20px; font-weight: 600;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 6px; text-align: center;
+}
+.subtitle {
+  font-size: 13px; color: rgba(255,255,255,0.35);
+  text-align: center; margin-bottom: 28px;
+}
+
+.chrome-frame {
+  width: 100%; max-width: 960px; height: 580px;
+  border-radius: 20px; overflow: hidden;
+  background: linear-gradient(160deg, #0c0c14 0%, #0e0e18 50%, #09090f 100%);
+  border: 1px solid rgba(255,255,255,0.07);
+  box-shadow: 0 40px 120px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.04);
+  display: flex; flex-direction: column;
+  position: relative;
+}
+
+.glow-1 {
+  position: absolute; width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(59,130,246,0.06) 0%, transparent 70%);
+  top: 60px; left: 200px; pointer-events: none;
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 20px; height: 50px;
+  background: rgba(255,255,255,0.025);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  flex-shrink: 0; position: relative; z-index: 10;
+}
+.nav-pills {
+  display: flex; align-items: center; gap: 2px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 22px; padding: 3px;
+}
+.nav-pill {
+  font-size: 13px; font-weight: 500;
+  padding: 5px 16px; border-radius: 18px;
+  color: rgba(255,255,255,0.35);
+}
+.nav-pill.active {
+  background: rgba(255,255,255,0.09);
+  color: rgba(255,255,255,0.88);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+.toolbar-spacer { flex: 1; }
+
+/* Search in toolbar */
+.toolbar-search {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 20px;
+  padding: 6px 14px;
+  width: 200px;
+}
+.toolbar-search span {
+  font-size: 12px; color: rgba(255,255,255,0.2);
+}
+
+.settings-btn-mock {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.3); font-size: 15px;
+}
+
+/* Main layout */
+.main-layout {
+  flex: 1; display: flex; overflow: hidden; position: relative; z-index: 1;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 200px; min-width: 200px;
+  background: rgba(255,255,255,0.02);
+  border-right: 1px solid rgba(255,255,255,0.05);
+  display: flex; flex-direction: column;
+  padding: 16px 0; overflow: hidden;
+}
+
+.sidebar-label {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: rgba(255,255,255,0.2);
+  padding: 0 16px 10px;
+}
+
+.folder-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 16px;
+  cursor: default;
+  border-left: 2px solid transparent;
+  transition: all 0.15s ease;
+}
+.folder-item.active {
+  background: rgba(255,255,255,0.05);
+  border-left-color: #3b82f6;
+}
+.folder-dot {
+  width: 8px; height: 8px; border-radius: 3px; flex-shrink: 0;
+}
+.folder-name {
+  font-size: 13px; font-weight: 500;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.1px;
+}
+.folder-item.active .folder-name { color: rgba(255,255,255,0.8); }
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 12px 12px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.sidebar-settings-btn {
+  width: 100%; display: flex; align-items: center; justify-content: center;
+  gap: 6px;
+  padding: 8px 12px; border-radius: 10px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  font-size: 12px; font-weight: 500;
+  color: rgba(255,255,255,0.3);
+}
+
+/* Content area */
+.content-area {
+  flex: 1; display: flex; flex-direction: column;
+  padding: 20px 24px; overflow: hidden;
+}
+
+.folder-header {
+  display: flex; align-items: baseline; gap: 10px;
+  margin-bottom: 20px; flex-shrink: 0;
+}
+.folder-title {
+  font-size: 26px; font-weight: 700;
+  color: rgba(255,255,255,0.9);
+  letter-spacing: -0.5px;
+}
+.folder-count {
+  font-size: 13px; font-weight: 400;
+  color: rgba(255,255,255,0.25);
+}
+
+/* Shortcut grid */
+.shortcuts-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.shortcut-card {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 8px;
+  padding: 16px 8px 13px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  cursor: default;
+  position: relative;
+}
+.shortcut-card:hover {
+  background: rgba(255,255,255,0.055);
+  border-color: rgba(255,255,255,0.1);
+}
+
+.sc-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.sc-name {
+  font-size: 11px; font-weight: 500;
+  color: rgba(255,255,255,0.5);
+  text-align: center; line-height: 1.3;
+}
+.sc-url {
+  font-size: 9px; color: rgba(255,255,255,0.2);
+  text-align: center;
+}
+.sc-menu {
+  position: absolute; top: 7px; right: 7px;
+  width: 20px; height: 20px; border-radius: 6px;
+  background: rgba(255,255,255,0.06);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; color: rgba(255,255,255,0.3);
+  opacity: 0;
+}
+.shortcut-card:hover .sc-menu { opacity: 1; }
+
+/* FAB */
+.fab {
+  position: absolute;
+  bottom: 24px; right: 24px;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; color: rgba(255,255,255,0.6);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  z-index: 20;
+}
+
+/* Legend */
+.legend {
+  width: 100%; max-width: 960px;
+  margin-top: 24px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+}
+.legend-item {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px; padding: 14px 16px;
+}
+.legend-title {
+  font-size: 12px; font-weight: 600;
+  color: rgba(255,255,255,0.6); margin-bottom: 5px;
+}
+.legend-desc {
+  font-size: 11px; color: rgba(255,255,255,0.3); line-height: 1.5;
+}
+
+.approve-note {
+  margin-top: 28px; font-size: 13px;
+  color: rgba(255,255,255,0.3); text-align: center;
+}
+.approve-note strong { color: rgba(255,255,255,0.6); }
+</style>
+</head>
+<body>
+
+<h2>Folders Tab Mockup — Direction A + Geist</h2>
+<p class="subtitle">Collapsible sidebar · Shortcut cards · Toolbar search</p>
+
+<div class="chrome-frame">
+  <div class="glow-1"></div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <div class="nav-pills">
+      <div class="nav-pill">Home</div>
+      <div class="nav-pill active">Folders</div>
+    </div>
+    <div class="toolbar-search">
+      <span>🔍</span>
+      <span>Search shortcuts...</span>
+    </div>
+    <div class="toolbar-spacer"></div>
+    <div class="settings-btn-mock">⚙</div>
+  </div>
+
+  <!-- Layout -->
+  <div class="main-layout">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-label">Folders</div>
+
+      <div class="folder-item active">
+        <div class="folder-dot" style="background:#3b82f6"></div>
+        <div class="folder-name">Productivity</div>
+      </div>
+      <div class="folder-item">
+        <div class="folder-dot" style="background:#8b5cf6"></div>
+        <div class="folder-name">Coding Tools</div>
+      </div>
+      <div class="folder-item">
+        <div class="folder-dot" style="background:#ec4899"></div>
+        <div class="folder-name">Content Creation</div>
+      </div>
+      <div class="folder-item">
+        <div class="folder-dot" style="background:#f97316"></div>
+        <div class="folder-name">Sales & Marketing</div>
+      </div>
+      <div class="folder-item">
+        <div class="folder-dot" style="background:#10b981"></div>
+        <div class="folder-name">Finance</div>
+      </div>
+      <div class="folder-item">
+        <div class="folder-dot" style="background:#f59e0b"></div>
+        <div class="folder-name">Learning</div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-settings-btn">⚙ Settings</div>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content-area">
+      <div class="folder-header">
+        <div class="folder-title">Productivity</div>
+        <div class="folder-count">8 shortcuts</div>
+      </div>
+
+      <div class="shortcuts-grid">
+        <div class="shortcut-card">
+          <div class="sc-menu">⋮</div>
+          <div class="sc-icon">📧</div>
+          <div class="sc-name">Gmail</div>
+          <div class="sc-url">mail.google.com</div>
+        </div>
+        <div class="shortcut-card">
+          <div class="sc-menu">⋮</div>
+          <div class="sc-icon">📝</div>
+          <div class="sc-name">Notion</div>
+          <div class="sc-url">notion.so</div>
+        </div>
+        <div class="shortcut-card">
+          <div class="sc-menu">⋮</div>
+          <div class="sc-icon">⚡</div>
+          <div class="sc-name">Linear</div>
+          <div class="sc-url">linear.app</div>
+        </div>
+        <div class="shortcut-card">
+          <div class="sc-menu">⋮</div>
+          <div class="sc-icon">📅</div>
+          <div class="sc-name">Google Calendar</div>
+          <div class="sc-url">calendar.google.com</div>
+        </div>
+        <div class="shortcut-card">
+          <div class="sc-menu">⋮</div>
+          <div class="sc-icon">💬</div>
+          <div class="sc-name">Slack</div>
+          <div class="sc-url">slack.com</div>
+        </div>
+        <div class="shortcut-card">
+          <div class="sc-menu">⋮</div>
+          <div class="sc-icon">📊</div>
+          <div class="sc-name">Google Sheets</div>
+          <div class="sc-url">sheets.google.com</div>
+        </div>
+        <div class="shortcut-card">
+          <div class="sc-menu">⋮</div>
+          <div class="sc-icon">🗂</div>
+          <div class="sc-name">Drive</div>
+          <div class="sc-url">drive.google.com</div>
+        </div>
+        <div class="shortcut-card">
+          <div class="sc-menu">⋮</div>
+          <div class="sc-icon">📹</div>
+          <div class="sc-name">Meet</div>
+          <div class="sc-url">meet.google.com</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAB -->
+  <div class="fab">+</div>
+</div>
+
+<!-- Legend -->
+<div class="legend">
+  <div class="legend-item">
+    <div class="legend-title">📂 Sidebar</div>
+    <div class="legend-desc">200px wide, ultra-thin. Folder dot + name. Active folder gets blue left border + subtle bg.</div>
+  </div>
+  <div class="legend-item">
+    <div class="legend-title">🃏 Cards</div>
+    <div class="legend-desc">5-column grid. Icon + name + domain. ⋮ menu appears on hover. Subtle glass border.</div>
+  </div>
+  <div class="legend-item">
+    <div class="legend-title">🔍 Search</div>
+    <div class="legend-desc">Moves into toolbar on Folders tab. Filters shortcuts in the active folder only.</div>
+  </div>
+  <div class="legend-item">
+    <div class="legend-title">➕ FAB</div>
+    <div class="legend-desc">Frosted white circle (not blue gradient). Sits bottom-right. Opens quick-add modal.</div>
+  </div>
+</div>
+
+<p class="approve-note"><strong>Approve this layout</strong> to proceed to writing the implementation plan — or tell me what to adjust.</p>
+
+</body>
+</html>

@@ -1,0 +1,271 @@
+<style>
+  .design-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+  }
+  .design-card {
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid rgba(255,255,255,0.08);
+    transition: all 0.2s ease;
+    background: rgba(20,20,28,0.9);
+  }
+  .design-card:hover { border-color: rgba(139,92,246,0.5); transform: translateY(-3px); }
+  .design-card.selected { border-color: #8b5cf6; box-shadow: 0 0 0 3px rgba(139,92,246,0.25); }
+
+  .dc-preview {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Direction A — Frosted Glass / Apple-style */
+  .dc-a {
+    background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #1a1f2e 100%);
+  }
+  .dc-a .dc-toolbar {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.04);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .dc-a .dc-pill {
+    background: rgba(255,255,255,0.08);
+    border-radius: 20px; padding: 4px 14px;
+    font-size: 11px; color: rgba(255,255,255,0.5);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .dc-a .dc-pill.active {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border-color: rgba(255,255,255,0.15);
+  }
+  .dc-a .dc-body { padding: 12px 14px; }
+  .dc-a .dc-clock {
+    font-size: 42px; font-weight: 200; letter-spacing: -2px;
+    background: linear-gradient(135deg, #e2e8f0, #94a3b8);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; margin-bottom: 8px;
+  }
+  .dc-a .dc-search-bar {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    padding: 7px 14px;
+    font-size: 11px; color: rgba(255,255,255,0.3);
+    margin-bottom: 10px;
+  }
+  .dc-a .dc-shortcuts {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  }
+  .dc-a .dc-shortcut {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px; padding: 8px 4px;
+    text-align: center; font-size: 9px; color: rgba(255,255,255,0.5);
+  }
+  .dc-a .dc-icon {
+    width: 28px; height: 28px; border-radius: 7px;
+    background: rgba(255,255,255,0.08); margin: 0 auto 4px;
+  }
+
+  /* Direction B — Vivid Dark / Techy */
+  .dc-b {
+    background: linear-gradient(135deg, #080d12 0%, #0f1520 100%);
+  }
+  .dc-b .dc-sidebar {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 44px;
+    background: rgba(15,20,35,0.95);
+    border-right: 1px solid rgba(99,102,241,0.15);
+    display: flex; flex-direction: column; align-items: center;
+    padding: 10px 0; gap: 12px;
+  }
+  .dc-b .dc-nav-icon {
+    width: 28px; height: 28px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; color: rgba(255,255,255,0.3);
+    cursor: pointer;
+  }
+  .dc-b .dc-nav-icon.active {
+    background: rgba(99,102,241,0.2);
+    color: #818cf8;
+  }
+  .dc-b .dc-main {
+    position: absolute; left: 44px; right: 0; top: 0; bottom: 0;
+    padding: 10px;
+  }
+  .dc-b .dc-clock {
+    font-size: 38px; font-weight: 700; letter-spacing: -1px;
+    color: #fff; margin-bottom: 4px; line-height: 1;
+  }
+  .dc-b .dc-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+    margin-top: 10px;
+  }
+  .dc-b .dc-widget {
+    background: rgba(99,102,241,0.08);
+    border: 1px solid rgba(99,102,241,0.15);
+    border-radius: 8px; padding: 8px;
+    font-size: 9px; color: rgba(255,255,255,0.6);
+  }
+  .dc-b .dc-widget-title { color: #818cf8; font-size: 8px; margin-bottom: 3px; }
+  .dc-b .dc-widget-val { font-size: 14px; font-weight: 600; color: #fff; }
+  .dc-b .dc-tag {
+    display: inline-block; background: rgba(99,102,241,0.2);
+    color: #818cf8; border-radius: 4px; padding: 1px 5px; font-size: 8px;
+  }
+
+  /* Direction C — Warm Glassmorphic */
+  .dc-c {
+    background: radial-gradient(ellipse at 30% 20%, rgba(59,130,246,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 80%, rgba(139,92,246,0.1) 0%, transparent 60%),
+                linear-gradient(180deg, #0a0a12 0%, #12121e 100%);
+  }
+  .dc-c .dc-glass-bar {
+    margin: 10px; border-radius: 12px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    padding: 8px 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .dc-c .dc-tab {
+    font-size: 10px; color: rgba(255,255,255,0.35);
+    padding: 3px 8px; border-radius: 6px;
+  }
+  .dc-c .dc-tab.active {
+    background: rgba(59,130,246,0.15);
+    color: #60a5fa;
+  }
+  .dc-c .dc-hero {
+    text-align: center; padding: 8px 14px;
+  }
+  .dc-c .dc-clock {
+    font-size: 40px; font-weight: 200;
+    background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; letter-spacing: -2px;
+  }
+  .dc-c .dc-shortcuts-row {
+    display: flex; gap: 8px; padding: 8px 14px;
+    justify-content: center;
+  }
+  .dc-c .dc-shortcut-glass {
+    width: 48px; height: 54px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 3px;
+  }
+  .dc-c .dc-icon-c {
+    width: 24px; height: 24px; border-radius: 6px;
+    background: rgba(255,255,255,0.06);
+  }
+  .dc-c .dc-label-c { font-size: 8px; color: rgba(255,255,255,0.4); }
+  .dc-c .dc-glow {
+    position: absolute; width: 80px; height: 80px; border-radius: 50%;
+    background: rgba(59,130,246,0.08); filter: blur(20px);
+    top: 20%; left: 20%; pointer-events: none;
+  }
+
+  .dc-label {
+    font-size: 11px; font-weight: 600;
+    color: rgba(255,255,255,0.5);
+    padding: 12px 16px 4px;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .dc-desc {
+    font-size: 12px; color: rgba(255,255,255,0.4);
+    padding: 0 16px 14px; line-height: 1.5;
+  }
+</style>
+
+<h2>Choose your design direction</h2>
+<p class="subtitle">All three are dark, modern, and minimal — they differ in personality and density</p>
+
+<div class="design-cards">
+  <div class="design-card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="dc-preview dc-a">
+      <div class="dc-a dc-toolbar">
+        <div class="dc-pill active">Home</div>
+        <div class="dc-pill">Folders</div>
+        <div style="margin-left:auto;width:16px;height:16px;border-radius:4px;background:rgba(255,255,255,0.08);"></div>
+      </div>
+      <div class="dc-body dc-a">
+        <div class="dc-clock">09:41</div>
+        <div class="dc-search-bar">Search Google or type a URL...</div>
+        <div class="dc-shortcuts">
+          <div class="dc-shortcut"><div class="dc-icon"></div>Gmail</div>
+          <div class="dc-shortcut"><div class="dc-icon" style="background:rgba(59,130,246,0.15)"></div>Notion</div>
+          <div class="dc-shortcut"><div class="dc-icon" style="background:rgba(139,92,246,0.15)"></div>Github</div>
+          <div class="dc-shortcut"><div class="dc-icon" style="background:rgba(16,185,129,0.15)"></div>Figma</div>
+        </div>
+      </div>
+    </div>
+    <div class="dc-label">A — Frosted / Apple-style</div>
+    <div class="dc-desc">Soft, restrained. Pill nav, monochromatic glass cards, light-grey clock. Feels like macOS Sequoia.</div>
+  </div>
+
+  <div class="design-card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="dc-preview dc-b">
+      <div class="dc-sidebar dc-b">
+        <div class="dc-nav-icon active">⊞</div>
+        <div class="dc-nav-icon">📁</div>
+        <div class="dc-nav-icon">⚙</div>
+      </div>
+      <div class="dc-main dc-b">
+        <div class="dc-clock">09:41</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.3);margin-bottom:8px;">Good morning</div>
+        <div class="dc-grid">
+          <div class="dc-widget"><div class="dc-widget-title">PINNED</div><div class="dc-widget-val">12</div><div class="dc-tag">sites</div></div>
+          <div class="dc-widget"><div class="dc-widget-title">FOLDERS</div><div class="dc-widget-val">6</div></div>
+          <div class="dc-widget"><div class="dc-widget-title">RECENT</div><div class="dc-widget-val">4</div><div class="dc-tag">today</div></div>
+        </div>
+        <div style="margin-top:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;">
+          <div style="background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2);border-radius:6px;padding:5px;text-align:center;font-size:8px;color:rgba(255,255,255,0.5)">
+            <div style="width:20px;height:20px;border-radius:5px;background:rgba(99,102,241,0.2);margin:0 auto 3px;"></div>Gmail
+          </div>
+          <div style="background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2);border-radius:6px;padding:5px;text-align:center;font-size:8px;color:rgba(255,255,255,0.5)">
+            <div style="width:20px;height:20px;border-radius:5px;background:rgba(59,130,246,0.2);margin:0 auto 3px;"></div>Notion
+          </div>
+          <div style="background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2);border-radius:6px;padding:5px;text-align:center;font-size:8px;color:rgba(255,255,255,0.5)">
+            <div style="width:20px;height:20px;border-radius:5px;background:rgba(239,68,68,0.2);margin:0 auto 3px;"></div>GitHub
+          </div>
+          <div style="background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2);border-radius:6px;padding:5px;text-align:center;font-size:8px;color:rgba(255,255,255,0.5)">
+            <div style="width:20px;height:20px;border-radius:5px;background:rgba(139,92,246,0.2);margin:0 auto 3px;"></div>Linear
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dc-label">B — Dashboard / Techy</div>
+    <div class="dc-desc">Icon-only sidebar, data widgets, indigo accents. Dense and powerful. Feels like a dev tool or Linear.</div>
+  </div>
+
+  <div class="design-card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="dc-preview dc-c">
+      <div class="dc-glow"></div>
+      <div class="dc-glass-bar dc-c">
+        <div class="dc-tab active">Home</div>
+        <div class="dc-tab">Folders</div>
+        <div style="margin-left:auto;width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.06);"></div>
+      </div>
+      <div class="dc-hero dc-c">
+        <div class="dc-clock">09:41</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.3);margin-top:2px;">Good morning</div>
+      </div>
+      <div class="dc-shortcuts-row dc-c">
+        <div class="dc-shortcut-glass"><div class="dc-icon-c" style="background:rgba(59,130,246,0.15)"></div><div class="dc-label-c">Gmail</div></div>
+        <div class="dc-shortcut-glass"><div class="dc-icon-c" style="background:rgba(139,92,246,0.15)"></div><div class="dc-label-c">Notion</div></div>
+        <div class="dc-shortcut-glass"><div class="dc-icon-c" style="background:rgba(16,185,129,0.15)"></div><div class="dc-label-c">GitHub</div></div>
+        <div class="dc-shortcut-glass"><div class="dc-icon-c" style="background:rgba(249,115,22,0.15)"></div><div class="dc-label-c">Figma</div></div>
+        <div class="dc-shortcut-glass"><div class="dc-icon-c" style="background:rgba(245,158,11,0.15)"></div><div class="dc-label-c">Linear</div></div>
+      </div>
+    </div>
+    <div class="dc-label">C — Glassmorphic / Current+ </div>
+    <div class="dc-desc">Blue-purple gradient glow, deep glass cards, refined version of what's already built. Feels premium, not loud.</div>
+  </div>
+</div>

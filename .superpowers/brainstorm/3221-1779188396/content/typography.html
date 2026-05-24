@@ -1,0 +1,160 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=DM+Sans:wght@200;300;400;500;600&family=Outfit:wght@200;300;400;500;600&family=Plus+Jakarta+Sans:wght@200;300;400;500;600&display=swap');
+
+.font-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.font-card {
+  background: rgba(255,255,255,0.03);
+  border: 2px solid rgba(255,255,255,0.07);
+  border-radius: 16px;
+  padding: 24px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.font-card:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); transform: translateY(-2px); }
+.font-card.selected { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,0.2); }
+
+.fc-tag {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 16px;
+  font-family: monospace;
+}
+
+.fc-clock {
+  font-size: 52px;
+  font-weight: 200;
+  letter-spacing: -2px;
+  color: #f1f5f9;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.fc-greeting {
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 16px;
+  letter-spacing: 0.2px;
+}
+
+.fc-search {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 14px;
+}
+
+.fc-nav {
+  display: flex; gap: 6px;
+}
+.fc-pill {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.35);
+}
+.fc-pill.active {
+  background: rgba(255,255,255,0.10);
+  color: rgba(255,255,255,0.85);
+}
+
+.fc-name {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+}
+.fc-name strong {
+  color: rgba(255,255,255,0.7);
+  font-size: 13px;
+  display: block;
+  margin-bottom: 2px;
+}
+</style>
+
+<h2>Choose your font</h2>
+<p class="subtitle">All four are modern, clean, and distinct from the default system font stack</p>
+
+<div class="font-grid">
+
+  <!-- Inter -->
+  <div class="font-card" data-choice="inter" onclick="toggleSelect(this)" style="font-family:'Inter',sans-serif">
+    <div class="fc-tag">Inter</div>
+    <div class="fc-clock" style="font-family:'Inter',sans-serif;font-weight:200">09:41</div>
+    <div class="fc-greeting" style="font-family:'Inter',sans-serif">Good morning</div>
+    <div class="fc-search" style="font-family:'Inter',sans-serif">Search Google or type a URL...</div>
+    <div class="fc-nav">
+      <div class="fc-pill active" style="font-family:'Inter',sans-serif">Home</div>
+      <div class="fc-pill" style="font-family:'Inter',sans-serif">Folders</div>
+    </div>
+    <div class="fc-name">
+      <strong>Inter</strong>
+      Crisp, neutral, workhorse. Used by Vercel, Linear, Notion. The safe modern choice.
+    </div>
+  </div>
+
+  <!-- DM Sans -->
+  <div class="font-card" data-choice="dm-sans" onclick="toggleSelect(this)" style="font-family:'DM Sans',sans-serif">
+    <div class="fc-tag">DM Sans</div>
+    <div class="fc-clock" style="font-family:'DM Sans',sans-serif;font-weight:200">09:41</div>
+    <div class="fc-greeting" style="font-family:'DM Sans',sans-serif">Good morning</div>
+    <div class="fc-search" style="font-family:'DM Sans',sans-serif">Search Google or type a URL...</div>
+    <div class="fc-nav">
+      <div class="fc-pill active" style="font-family:'DM Sans',sans-serif">Home</div>
+      <div class="fc-pill" style="font-family:'DM Sans',sans-serif">Folders</div>
+    </div>
+    <div class="fc-name">
+      <strong>DM Sans</strong>
+      Rounder, friendlier, slightly warmer. Used by Google DeepMind, Framer. Approachable but refined.
+    </div>
+  </div>
+
+  <!-- Outfit -->
+  <div class="font-card" data-choice="outfit" onclick="toggleSelect(this)" style="font-family:'Outfit',sans-serif">
+    <div class="fc-tag">Outfit</div>
+    <div class="fc-clock" style="font-family:'Outfit',sans-serif;font-weight:200">09:41</div>
+    <div class="fc-greeting" style="font-family:'Outfit',sans-serif">Good morning</div>
+    <div class="fc-search" style="font-family:'Outfit',sans-serif">Search Google or type a URL...</div>
+    <div class="fc-nav">
+      <div class="fc-pill active" style="font-family:'Outfit',sans-serif">Home</div>
+      <div class="fc-pill" style="font-family:'Outfit',sans-serif">Folders</div>
+    </div>
+    <div class="fc-name">
+      <strong>Outfit</strong>
+      Geometric, techy, wide open-counters. Feels futuristic without being sci-fi. Great at large sizes.
+    </div>
+  </div>
+
+  <!-- Plus Jakarta Sans -->
+  <div class="font-card" data-choice="jakarta" onclick="toggleSelect(this)" style="font-family:'Plus Jakarta Sans',sans-serif">
+    <div class="fc-tag">Plus Jakarta Sans</div>
+    <div class="fc-clock" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:200">09:41</div>
+    <div class="fc-greeting" style="font-family:'Plus Jakarta Sans',sans-serif">Good morning</div>
+    <div class="fc-search" style="font-family:'Plus Jakarta Sans',sans-serif">Search Google or type a URL...</div>
+    <div class="fc-nav">
+      <div class="fc-pill active" style="font-family:'Plus Jakarta Sans',sans-serif">Home</div>
+      <div class="fc-pill" style="font-family:'Plus Jakarta Sans',sans-serif">Folders</div>
+    </div>
+    <div class="fc-name">
+      <strong>Plus Jakarta Sans</strong>
+      Premium, slightly condensed, strong. Used in high-end SaaS dashboards. Feels expensive.
+    </div>
+  </div>
+
+</div>

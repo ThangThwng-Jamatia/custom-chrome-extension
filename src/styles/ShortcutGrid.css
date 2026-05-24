@@ -1,0 +1,61 @@
+.shortcut-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 120px));
+  gap: 16px;
+  width: 100%;
+  overflow-y: auto;
+  padding: 4px 0 16px;
+  align-content: start;
+}
+
+/* Drag wrapper sits in the grid cell */
+.drag-wrapper {
+  width: 100%;
+  border-radius: 12px;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+/* Card being dragged */
+.drag-wrapper .shortcut-card.dragging {
+  opacity: 0.35;
+  transform: scale(0.96);
+}
+
+/* Drop target highlight */
+.drag-wrapper.drag-over {
+  outline: 2px dashed rgba(59, 130, 246, 0.7);
+  outline-offset: 2px;
+  background: rgba(59, 130, 246, 0.06);
+  border-radius: 12px;
+}
+
+.shortcut-grid-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  color: #808080;
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (max-width: 1024px) {
+  .shortcut-grid {
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .shortcut-grid {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .shortcut-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+}

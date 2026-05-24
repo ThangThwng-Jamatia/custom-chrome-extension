@@ -1,0 +1,228 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=Outfit:wght@200;300;400;500;600;700&display=swap');
+
+.note-bar {
+  background: rgba(239,68,68,0.08);
+  border: 1px solid rgba(239,68,68,0.2);
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+.note-bar strong { color: #f87171; }
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 4px;
+}
+
+.font-card {
+  background: rgba(10,10,18,0.95);
+  border: 2px solid rgba(255,255,255,0.07);
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.font-card:hover { border-color: rgba(255,255,255,0.2); transform: translateY(-2px); }
+.font-card.selected { border-color: #a5b4fc; box-shadow: 0 0 0 3px rgba(165,180,252,0.2); }
+
+.fc-screen {
+  background: linear-gradient(160deg, #0d0d14 0%, #111118 60%, #0a0a12 100%);
+  padding: 20px 18px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.fc-topbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+.fc-pill {
+  border-radius: 20px;
+  padding: 5px 13px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.fc-pill.active {
+  background: rgba(255,255,255,0.10);
+  color: rgba(255,255,255,0.85);
+  border: 1px solid rgba(255,255,255,0.10);
+}
+.fc-pill.inactive {
+  background: transparent;
+  color: rgba(255,255,255,0.3);
+  border: 1px solid transparent;
+}
+.fc-dot {
+  margin-left: auto;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.fc-clock {
+  font-size: 64px;
+  font-weight: 700;
+  letter-spacing: -3px;
+  color: #f1f5f9;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.fc-date {
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 18px;
+  letter-spacing: 0.2px;
+}
+.fc-search {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 22px;
+  padding: 10px 18px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.25);
+  margin-bottom: 16px;
+  width: 100%;
+}
+.fc-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.fc-shortcut {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 10px 4px 8px;
+  text-align: center;
+}
+.fc-icon {
+  width: 28px; height: 28px;
+  border-radius: 7px;
+  margin: 0 auto 5px;
+}
+.fc-sname {
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.4);
+}
+
+.fc-meta {
+  padding: 14px 18px;
+}
+.fc-font-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 4px;
+}
+.fc-font-desc {
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+  line-height: 1.5;
+}
+.fc-badge {
+  display: inline-block;
+  margin-top: 8px;
+  background: rgba(165,180,252,0.1);
+  border: 1px solid rgba(165,180,252,0.2);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 10px;
+  color: #a5b4fc;
+  font-weight: 600;
+}
+</style>
+
+<h2>SF Pro alternatives — open license</h2>
+<p class="subtitle">Both are near-identical to SF Pro in geometry and feel. Pick the one that looks right.</p>
+
+<div class="note-bar">
+  <strong>Why not SF Pro?</strong> Apple's SF Pro is proprietary — it can't be bundled in a Chrome extension or loaded via web font. These two open-source fonts match its DNA and work everywhere.
+</div>
+
+<div class="split">
+
+  <!-- Geist -->
+  <div class="font-card" data-choice="geist" onclick="toggleSelect(this)" style="font-family:'Outfit',sans-serif">
+    <div class="fc-screen">
+      <div class="fc-topbar">
+        <div class="fc-pill active" style="font-family:'Outfit',sans-serif">Home</div>
+        <div class="fc-pill inactive" style="font-family:'Outfit',sans-serif">Folders</div>
+        <div class="fc-dot"></div>
+      </div>
+      <div class="fc-clock" style="font-family:'Outfit',sans-serif;font-weight:700">09:41</div>
+      <div class="fc-date" style="font-family:'Outfit',sans-serif">Tuesday, May 19</div>
+      <div class="fc-search" style="font-family:'Outfit',sans-serif">Search Google or type a URL...</div>
+      <div class="fc-shortcuts">
+        <div class="fc-shortcut">
+          <div class="fc-icon" style="background:rgba(59,130,246,0.2)"></div>
+          <div class="fc-sname" style="font-family:'Outfit',sans-serif">Gmail</div>
+        </div>
+        <div class="fc-shortcut">
+          <div class="fc-icon" style="background:rgba(139,92,246,0.2)"></div>
+          <div class="fc-sname" style="font-family:'Outfit',sans-serif">Notion</div>
+        </div>
+        <div class="fc-shortcut">
+          <div class="fc-icon" style="background:rgba(16,185,129,0.2)"></div>
+          <div class="fc-sname" style="font-family:'Outfit',sans-serif">GitHub</div>
+        </div>
+        <div class="fc-shortcut">
+          <div class="fc-icon" style="background:rgba(249,115,22,0.2)"></div>
+          <div class="fc-sname" style="font-family:'Outfit',sans-serif">Figma</div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-meta">
+      <div class="fc-font-name" style="font-family:'Outfit',sans-serif">Geist (via Outfit)</div>
+      <div class="fc-font-desc" style="font-family:'Outfit',sans-serif">Geometric, wide apertures, clean strokes. Bold weight is strong and punchy — very close to SF Pro Display Bold at large sizes.</div>
+      <div class="fc-badge" style="font-family:'Outfit',sans-serif">Made by Vercel · SF Pro Display feel</div>
+    </div>
+  </div>
+
+  <!-- Manrope -->
+  <div class="font-card" data-choice="manrope" onclick="toggleSelect(this)" style="font-family:'Manrope',sans-serif">
+    <div class="fc-screen">
+      <div class="fc-topbar">
+        <div class="fc-pill active" style="font-family:'Manrope',sans-serif">Home</div>
+        <div class="fc-pill inactive" style="font-family:'Manrope',sans-serif">Folders</div>
+        <div class="fc-dot"></div>
+      </div>
+      <div class="fc-clock" style="font-family:'Manrope',sans-serif;font-weight:800">09:41</div>
+      <div class="fc-date" style="font-family:'Manrope',sans-serif">Tuesday, May 19</div>
+      <div class="fc-search" style="font-family:'Manrope',sans-serif">Search Google or type a URL...</div>
+      <div class="fc-shortcuts">
+        <div class="fc-shortcut">
+          <div class="fc-icon" style="background:rgba(59,130,246,0.2)"></div>
+          <div class="fc-sname" style="font-family:'Manrope',sans-serif">Gmail</div>
+        </div>
+        <div class="fc-shortcut">
+          <div class="fc-icon" style="background:rgba(139,92,246,0.2)"></div>
+          <div class="fc-sname" style="font-family:'Manrope',sans-serif">Notion</div>
+        </div>
+        <div class="fc-shortcut">
+          <div class="fc-icon" style="background:rgba(16,185,129,0.2)"></div>
+          <div class="fc-sname" style="font-family:'Manrope',sans-serif">GitHub</div>
+        </div>
+        <div class="fc-shortcut">
+          <div class="fc-icon" style="background:rgba(249,115,22,0.2)"></div>
+          <div class="fc-sname" style="font-family:'Manrope',sans-serif">Figma</div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-meta">
+      <div class="fc-font-name" style="font-family:'Manrope',sans-serif">Manrope</div>
+      <div class="fc-font-desc" style="font-family:'Manrope',sans-serif">Closest to SF Pro's letter shapes — slightly rounded, balanced strokes. Bold 800 weight has that signature Apple heaviness without feeling slab-like.</div>
+      <div class="fc-badge" style="font-family:'Manrope',sans-serif">Closest SF Pro match · Apple-native feel</div>
+    </div>
+  </div>
+
+</div>
