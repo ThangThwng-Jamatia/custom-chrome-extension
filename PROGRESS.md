@@ -1,7 +1,7 @@
 # PROGRESS.md - Project Tracking
 
 ## Project: Chrome Tab Organizer Extension
-**Status**: ✅ MVP COMPLETE — Extension built, loaded, and working in Chrome
+**Status**: ✅ MVP COMPLETE, Apple-glass redesign + To-Do feature built (Session 3) — pending manual Chrome verification pass
 
 ---
 
@@ -101,10 +101,44 @@
 - Fixed card height stretching, context menu off-screen positioning
 - All features working: folders, shortcuts, search, settings, add/edit/delete
 
+### Session 3
+**Date**: Aug 15, 2026
+**Accomplishments**:
+- Full UI redesign: replaced the dark glassmorphic theme with an Apple-style
+  white liquid glass theme (frosted panels, ambient blurred glow blobs, spring
+  easing on hover/press/collapse transitions, Inter/SF Pro font stack)
+- Rewrote design tokens in `global.css` (light bg gradient, glass surfaces,
+  Apple blue accent, soft diffuse shadows) and restyled every component
+  stylesheet (App shell, Sidebar, SearchBar, ShortcutGrid/Card, HomeTab,
+  SettingsModal, EditModal) to consume the new tokens
+- Added a new To-Do list feature: a `todos` IndexedDB store (DB version
+  bumped 2→3), a `TodoTab` component (add/check/delete/reorder via drag,
+  clear-completed), and a dedicated "To-Do" nav item in the sidebar alongside
+  Home and Folders — sidebar is now always rendered, not just on the Folders
+  tab
+- Added Jest + fake-indexeddb test infrastructure; 5 unit tests cover the new
+  todos CRUD functions (`getTodos`, `addTodo`, `updateTodo`, `deleteTodo`,
+  `deleteCompletedTodos`)
+- Implemented via subagent-driven development: 9 plan tasks, each with an
+  independent implementer + reviewer pass; two review-loop fixes applied
+  (SearchBar/ShortcutGrid CSS had stale classNames vs. actual JSX; an
+  unrequested duplicate toolbar nav button was reverted in favor of the
+  sidebar-only navigation the plan specified)
+- `npm run build` and `npx jest` (5/5 passing) both verified clean;
+  full in-Chrome manual click-through of the new To-Do tab and visual
+  QA of the new theme still needs a human to load the unpacked extension
+  and confirm (see Known Issues & Blockers below)
+
 ---
 
 ## Known Issues & Blockers
-None. Extension is fully functional.
+None blocking. One follow-up: the Apple-glass redesign + To-Do feature
+(Session 3) has been verified via `npm run build` and the automated test
+suite, but not yet manually clicked through in a loaded Chrome extension —
+do a `npm run build` → `chrome://extensions` → Load unpacked → `dist/` pass
+and walk the To-Do tab checklist (add/check/drag-reorder/delete/clear
+completed, persists across tab switches) plus a visual check of the new
+theme before considering this fully signed off.
 
 ---
 
