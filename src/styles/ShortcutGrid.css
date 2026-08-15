@@ -21,3 +21,16 @@
   color: var(--text-tertiary);
   font-size: 14px;
 }
+
+.drag-wrapper {
+  transition: opacity 0.2s ease;
+}
+
+.shortcut-card.dragging {
+  opacity: 0.4;
+}
+
+.drag-wrapper.drag-over {
+  outline: 2px dashed var(--border-hover);
+  border-radius: var(--radius-md);
+}
