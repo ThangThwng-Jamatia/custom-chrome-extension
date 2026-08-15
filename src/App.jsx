@@ -5,6 +5,7 @@ import SearchBar from './components/SearchBar';
 import ShortcutGrid from './components/ShortcutGrid';
 import SettingsModal from './components/SettingsModal';
 import HomeTab from './components/HomeTab';
+import TodoTab from './components/TodoTab';
 import './styles/App.css';
 import './styles/EditModal.css';
 
@@ -143,6 +144,12 @@ export default function App() {
             >
               Folders
             </button>
+            <button
+              className={`tab-btn ${activeTab === 'todo' ? 'active' : ''}`}
+              onClick={() => setActiveTab('todo')}
+            >
+              To-Do
+            </button>
           </nav>
 
           {/* Search — only on folders tab */}
@@ -165,6 +172,7 @@ export default function App() {
 
         {/* Tab content */}
         {activeTab === 'home' && <HomeTab />}
+        {activeTab === 'todo' && <TodoTab />}
 
         {activeTab === 'folders' && (
           <div className="main-body">
