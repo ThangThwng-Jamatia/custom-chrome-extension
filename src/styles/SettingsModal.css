@@ -225,3 +225,43 @@
 .btn-delete:hover {
   background: rgba(255,59,48,0.18);
 }
+
+.backup-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.backup-description {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.form-btn-secondary {
+  background: rgba(0,0,0,0.05);
+  color: var(--text-primary);
+}
+
+.form-btn-secondary:hover {
+  background: rgba(0,0,0,0.09);
+  box-shadow: none;
+  transform: none;
+}
+
+.backup-status {
+  font-size: 13px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+}
+
+.backup-status-success {
+  background: rgba(52,199,89,0.1);
+  color: #248a3d;
+}
+
+.backup-status-error {
+  background: rgba(255,59,48,0.1);
+  color: #c62828;
+}

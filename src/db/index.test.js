@@ -1,4 +1,7 @@
-import { initDB, addTodo, getTodos, updateTodo, deleteTodo, deleteCompletedTodos } from './index';
+import {
+  initDB, addTodo, getTodos, updateTodo, deleteTodo, deleteCompletedTodos,
+  addFolder, addShortcut, addPinnedShortcut, exportAllData, importAllData
+} from './index';
 
 beforeEach(async () => {
   indexedDB = new IDBFactory();
@@ -50,4 +53,45 @@ test('deleteCompletedTodos removes only completed records', async () => {
   const todos = await getTodos();
 
   expect(todos.map(t => t.id)).toEqual(['pending']);
+});
+
+test('exportAllData returns every store, populated', async () => {
+  await addFolder({ id: 'f1', name: 'Work', color: '#3b82f6', order: 0 });
+  await addShortcut({ id: 's1', folderId: 'f1', name: 'Gmail', url: 'https://gmail.com', order: 0 });
+  await addPinnedShortcut({ id: 'p1', name: 'Gmail', url: 'https://gmail.com', order: 0 });
+  await addTodo({ id: 't1', text: 'Buy milk', order: 0 });
+
+  const data = await exportAllData();
+
+  expect(data.folders).toEqual([expect.objectContaining({ id: 'f1', name: 'Work' })]);
+  expect(data.shortcuts).toEqual([expect.objectContaining({ id: 's1', name: 'Gmail' })]);
+  expect(data.pinnedShortcuts).toEqual([expect.objectContaining({ id: 'p1' })]);
+  expect(data.todos).toEqual([expect.objectContaining({ id: 't1', text: 'Buy milk' })]);
+  expect(data.exportedAt).toBeTruthy();
+});
+
+test('importAllData restores an exported backup into a fresh database', async () => {
+  await addFolder({ id: 'f1', name: 'Work', color: '#3b82f6', order: 0 });
+  await addShortcut({ id: 's1', folderId: 'f1', name: 'Gmail', url: 'https://gmail.com', order: 0 });
+  await addPinnedShortcut({ id: 'p1', name: 'Gmail', url: 'https://gmail.com', order: 0 });
+  await addTodo({ id: 't1', text: 'Buy milk', order: 0 });
+
+  const backup = await exportAllData();
+
+  // Simulate a fresh install losing the old database.
+  indexedDB = new IDBFactory();
+  await initDB();
+
+  await importAllData(backup);
+
+  const restored = await exportAllData();
+  expect(restored.folders).toEqual([expect.objectContaining({ id: 'f1', name: 'Work' })]);
+  expect(restored.shortcuts).toEqual([expect.objectContaining({ id: 's1', name: 'Gmail' })]);
+  expect(restored.pinnedShortcuts).toEqual([expect.objectContaining({ id: 'p1' })]);
+  expect(restored.todos).toEqual([expect.objectContaining({ id: 't1', text: 'Buy milk' })]);
+});
+
+test('importAllData rejects a non-object payload', async () => {
+  await expect(importAllData(null)).rejects.toThrow('Invalid backup file');
+  await expect(importAllData('not an object')).rejects.toThrow('Invalid backup file');
 });

@@ -334,3 +334,52 @@ export async function deleteCompletedTodos() {
     transaction.oncomplete = () => resolve();
   });
 }
+
+// --- Backup (export / import) ---
+
+export async function exportAllData() {
+  const [folders, allShortcuts, pinnedShortcuts, todos] = await Promise.all([
+    getFolders(),
+    (async () => {
+      const database = await getDB();
+      return new Promise((resolve, reject) => {
+        const transaction = database.transaction([SHORTCUTS_STORE], 'readonly');
+        const request = transaction.objectStore(SHORTCUTS_STORE).getAll();
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => resolve(request.result || []);
+      });
+    })(),
+    getPinnedShortcuts(),
+    getTodos()
+  ]);
+
+  return {
+    exportedAt: new Date().toISOString(),
+    version: 1,
+    folders,
+    shortcuts: allShortcuts,
+    pinnedShortcuts,
+    todos
+  };
+}
+
+export async function importAllData(data) {
+  if (!data || typeof data !== 'object') {
+    throw new Error('Invalid backup file');
+  }
+
+  const database = await getDB();
+  const stores = [FOLDERS_STORE, SHORTCUTS_STORE, PINNED_STORE, TODOS_STORE];
+
+  await new Promise((resolve, reject) => {
+    const transaction = database.transaction(stores, 'readwrite');
+
+    (data.folders || []).forEach(record => transaction.objectStore(FOLDERS_STORE).put(record));
+    (data.shortcuts || []).forEach(record => transaction.objectStore(SHORTCUTS_STORE).put(record));
+    (data.pinnedShortcuts || []).forEach(record => transaction.objectStore(PINNED_STORE).put(record));
+    (data.todos || []).forEach(record => transaction.objectStore(TODOS_STORE).put(record));
+
+    transaction.onerror = () => reject(transaction.error);
+    transaction.oncomplete = () => resolve();
+  });
+}
