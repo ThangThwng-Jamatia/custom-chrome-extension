@@ -25,7 +25,7 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [showSettings, setShowSettings] = useState(false);
-  const [activeTab, setActiveTab] = useState('home'); // 'home' | 'folders'
+  const [activeTab, setActiveTab] = useState('home'); // 'home' | 'folders' | 'todo'
   const [loading, setLoading] = useState(true);
   const [showAddShortcut, setShowAddShortcut] = useState(false);
   const [addForm, setAddForm] = useState({ name: '', url: '' });
@@ -118,17 +118,15 @@ export default function App() {
       <div className="main-content">
         {/* Top toolbar */}
         <div className="main-toolbar">
-          {showSidebar && (
-            <button
-              className="hamburger-btn"
-              onClick={() => setSidebarOpen(!sidebarOpen)}
-              title="Toggle sidebar"
-            >
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
-                <path d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" />
-              </svg>
-            </button>
-          )}
+          <button
+            className="hamburger-btn"
+            onClick={() => setSidebarOpen(!sidebarOpen)}
+            title="Toggle sidebar"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" />
+            </svg>
+          </button>
 
           {/* Tab navigation */}
           <nav className="tab-nav">

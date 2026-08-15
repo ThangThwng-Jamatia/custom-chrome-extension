@@ -38,7 +38,6 @@ body {
   --text-secondary:   #6e6e73;
   --text-tertiary:    #a1a1a6;
   --accent:           #0071e3;
-  --accent-hover:     #0077ed;
   --accent-gradient:  linear-gradient(135deg, #0071e3, #5e9eff);
   --shadow-sm:        0 2px 10px rgba(0,0,0,0.05);
   --shadow-md:        0 8px 30px rgba(0,0,0,0.08);
