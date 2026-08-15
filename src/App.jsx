@@ -98,6 +98,11 @@ export default function App() {
 
   return (
     <div className="app-container">
+      <div className="bg-blobs">
+        <div className="bg-blob bg-blob-blue" />
+        <div className="bg-blob bg-blob-purple" />
+      </div>
+
       {/* Sidebar — only visible on folders tab */}
       {showSidebar && (
         <Sidebar
