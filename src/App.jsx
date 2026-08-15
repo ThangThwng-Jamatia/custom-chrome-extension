@@ -144,12 +144,6 @@ export default function App() {
             >
               Folders
             </button>
-            <button
-              className={`tab-btn ${activeTab === 'todo' ? 'active' : ''}`}
-              onClick={() => setActiveTab('todo')}
-            >
-              To-Do
-            </button>
           </nav>
 
           {/* Search — only on folders tab */}
