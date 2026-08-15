@@ -103,17 +103,16 @@ export default function App() {
         <div className="bg-blob bg-blob-purple" />
       </div>
 
-      {/* Sidebar — only visible on folders tab */}
-      {showSidebar && (
-        <Sidebar
-          folders={folders}
-          selectedFolderId={selectedFolderId}
-          onSelectFolder={setSelectedFolderId}
-          isOpen={sidebarOpen}
-          onToggle={() => setSidebarOpen(!sidebarOpen)}
-          onSettings={() => setShowSettings(true)}
-        />
-      )}
+      <Sidebar
+        folders={folders}
+        selectedFolderId={selectedFolderId}
+        onSelectFolder={setSelectedFolderId}
+        isOpen={sidebarOpen}
+        onToggle={() => setSidebarOpen(!sidebarOpen)}
+        onSettings={() => setShowSettings(true)}
+        activeTab={activeTab}
+        onSelectTab={setActiveTab}
+      />
 
       <div className="main-content">
         {/* Top toolbar */}
