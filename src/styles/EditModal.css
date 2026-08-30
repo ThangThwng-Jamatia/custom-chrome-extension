@@ -1,117 +1,104 @@
 .edit-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.5);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  z-index: 2000;
+  background: rgba(0,0,0,0.25);
+  backdrop-filter: blur(4px);
+  z-index: 100;
 }
 
 .edit-modal {
   position: fixed;
-  top: 50%; left: 50%;
+  top: 50%;
+  left: 50%;
   transform: translate(-50%, -50%);
-  background: rgba(14,14,22,0.97);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255,255,255,0.09);
-  border-radius: 20px;
-  width: 90%;
-  max-width: 420px;
-  box-shadow: 0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04);
-  z-index: 2001;
-  animation: editModalIn 0.2s cubic-bezier(0.16,1,0.3,1) both;
-}
-@keyframes editModalIn {
-  from { opacity: 0; transform: translate(-50%,-49%) scale(0.97); }
-  to   { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+  width: 400px;
+  max-width: 90vw;
+  background: var(--glass-surface-2);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  z-index: 101;
+  animation: modal-spring-in 0.4s var(--ease-liquid);
 }
 
 .edit-modal-header {
-  padding: 22px 22px 0;
+  padding: 20px 22px 8px;
 }
+
 .edit-modal-header h3 {
-  margin: 0;
-  font-family: 'Outfit', sans-serif;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--text-primary);
-  letter-spacing: -0.2px;
 }
 
 .edit-modal-body {
-  padding: 18px 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  padding: 8px 22px;
 }
 
 .edit-form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  margin-bottom: 14px;
 }
+
 .edit-form-group label {
-  font-family: 'Outfit', sans-serif;
-  font-size: 11px;
+  display: block;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
   color: var(--text-secondary);
+  margin-bottom: 6px;
 }
+
 .edit-form-group input {
-  padding: 11px 14px;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid var(--border);
+  width: 100%;
+  padding: 10px 12px;
   border-radius: var(--radius-sm);
-  color: var(--text-primary);
-  font-family: 'Outfit', sans-serif;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.6);
   font-size: 14px;
-  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
-}
-.edit-form-group input:focus {
+  font-family: inherit;
+  color: var(--text-primary);
   outline: none;
-  border-color: rgba(255,255,255,0.18);
-  background: rgba(255,255,255,0.06);
-  box-shadow: 0 0 0 3px rgba(255,255,255,0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.edit-form-group input::placeholder { color: var(--text-tertiary); }
+
+.edit-form-group input:focus {
+  border-color: var(--border-hover);
+  box-shadow: 0 0 0 4px rgba(0,113,227,0.08);
+}
 
 .edit-modal-footer {
-  padding: 0 22px 20px;
   display: flex;
-  gap: 8px;
   justify-content: flex-end;
+  gap: 8px;
+  padding: 16px 22px 22px;
 }
 
 .edit-btn-cancel,
 .edit-btn-save {
-  padding: 9px 20px;
+  padding: 9px 18px;
+  border: none;
   border-radius: var(--radius-sm);
-  font-family: 'Outfit', sans-serif;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, transform 0.15s;
-  letter-spacing: 0.1px;
+  transition: transform 0.2s var(--ease-liquid), box-shadow 0.2s ease, background 0.2s ease;
 }
+
 .edit-btn-cancel {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid var(--border);
+  background: rgba(0,0,0,0.05);
   color: var(--text-secondary);
 }
+
 .edit-btn-cancel:hover {
-  background: rgba(255,255,255,0.08);
-  color: var(--text-primary);
+  background: rgba(0,0,0,0.09);
 }
+
 .edit-btn-save {
-  background: rgba(255,255,255,0.09);
-  border: 1px solid rgba(255,255,255,0.14);
-  color: var(--text-primary);
+  background: var(--accent-gradient);
+  color: #fff;
 }
+
 .edit-btn-save:hover {
-  background: rgba(255,255,255,0.13);
-  border-color: rgba(255,255,255,0.22);
   transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0,113,227,0.3);
 }
-.edit-btn-save:active { transform: translateY(0); }

@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { addFolder, updateFolder, deleteFolder, addShortcut, updateShortcut, deleteShortcut } from '../db/index';
+import React, { useState, useRef } from 'react';
+import { addFolder, updateFolder, deleteFolder, addShortcut, updateShortcut, deleteShortcut, exportAllData, importAllData, getFolders } from '../db/index';
 import '../styles/SettingsModal.css';
 
 export default function SettingsModal({ folders, onClose, onFoldersChange, onShortcutsChange }) {
@@ -13,6 +13,8 @@ export default function SettingsModal({ folders, onClose, onFoldersChange, onSho
     editingFolderId: null,
     editingShortcutId: null
   });
+  const [backupStatus, setBackupStatus] = useState(null);
+  const importInputRef = useRef(null);
 
   const FOLDER_COLORS = ['#3b82f6', '#8b5cf6', '#ec4899', '#f97316', '#10b981', '#f59e0b'];
 
@@ -102,6 +104,48 @@ export default function SettingsModal({ folders, onClose, onFoldersChange, onSho
     }
   };
 
+  const handleExport = async () => {
+    try {
+      const data = await exportAllData();
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const date = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `custom-chrome-tab-backup-${date}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      setBackupStatus({ type: 'success', message: 'Backup downloaded.' });
+    } catch (error) {
+      console.error('Failed to export data:', error);
+      setBackupStatus({ type: 'error', message: 'Export failed. See console for details.' });
+    }
+  };
+
+  const handleImportFile = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+
+    try {
+      const text = await file.text();
+      const data = JSON.parse(text);
+
+      if (!confirm('Import this backup? Folders, shortcuts, pinned shortcuts, and to-dos from the file will be added to what you already have (matching IDs will be overwritten).')) {
+        return;
+      }
+
+      await importAllData(data);
+      const updatedFolders = await getFolders();
+      onFoldersChange(updatedFolders);
+      onShortcutsChange();
+      setBackupStatus({ type: 'success', message: 'Backup imported successfully.' });
+    } catch (error) {
+      console.error('Failed to import data:', error);
+      setBackupStatus({ type: 'error', message: 'Import failed — the file may not be a valid backup.' });
+    }
+  };
+
   return (
     <>
       <div className="modal-overlay" onClick={onClose} />
@@ -129,6 +173,12 @@ export default function SettingsModal({ folders, onClose, onFoldersChange, onSho
             onClick={() => setActiveTab('add-shortcut')}
           >
             Add Shortcut
+          </button>
+          <button
+            className={`tab-btn ${activeTab === 'backup' ? 'active' : ''}`}
+            onClick={() => setActiveTab('backup')}
+          >
+            Backup
           </button>
         </div>
 
@@ -233,6 +283,42 @@ export default function SettingsModal({ folders, onClose, onFoldersChange, onSho
               </div>
               <button type="submit" className="form-btn">Add Shortcut</button>
             </form>
+          )}
+
+          {activeTab === 'backup' && (
+            <div className="backup-panel">
+              <p className="backup-description">
+                Export all your folders, shortcuts, pinned shortcuts, and to-dos to a
+                JSON file, or import a previous backup. Keep a backup somewhere safe —
+                extension data can be lost if the extension is removed and re-added
+                instead of reloaded.
+              </p>
+
+              <button type="button" className="form-btn" onClick={handleExport}>
+                Export backup
+              </button>
+
+              <button
+                type="button"
+                className="form-btn form-btn-secondary"
+                onClick={() => importInputRef.current?.click()}
+              >
+                Import backup
+              </button>
+              <input
+                ref={importInputRef}
+                type="file"
+                accept="application/json"
+                onChange={handleImportFile}
+                style={{ display: 'none' }}
+              />
+
+              {backupStatus && (
+                <p className={`backup-status backup-status-${backupStatus.type}`}>
+                  {backupStatus.message}
+                </p>
+              )}
+            </div>
           )}
         </div>
       </div>

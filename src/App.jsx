@@ -5,6 +5,7 @@ import SearchBar from './components/SearchBar';
 import ShortcutGrid from './components/ShortcutGrid';
 import SettingsModal from './components/SettingsModal';
 import HomeTab from './components/HomeTab';
+import TodoTab from './components/TodoTab';
 import './styles/App.css';
 import './styles/EditModal.css';
 
@@ -24,7 +25,7 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [showSettings, setShowSettings] = useState(false);
-  const [activeTab, setActiveTab] = useState('home'); // 'home' | 'folders'
+  const [activeTab, setActiveTab] = useState('home'); // 'home' | 'folders' | 'todo'
   const [loading, setLoading] = useState(true);
   const [showAddShortcut, setShowAddShortcut] = useState(false);
   const [addForm, setAddForm] = useState({ name: '', url: '' });
@@ -98,32 +99,34 @@ export default function App() {
 
   return (
     <div className="app-container">
-      {/* Sidebar — only visible on folders tab */}
-      {showSidebar && (
-        <Sidebar
-          folders={folders}
-          selectedFolderId={selectedFolderId}
-          onSelectFolder={setSelectedFolderId}
-          isOpen={sidebarOpen}
-          onToggle={() => setSidebarOpen(!sidebarOpen)}
-          onSettings={() => setShowSettings(true)}
-        />
-      )}
+      <div className="bg-blobs">
+        <div className="bg-blob bg-blob-blue" />
+        <div className="bg-blob bg-blob-purple" />
+      </div>
+
+      <Sidebar
+        folders={folders}
+        selectedFolderId={selectedFolderId}
+        onSelectFolder={setSelectedFolderId}
+        isOpen={sidebarOpen}
+        onToggle={() => setSidebarOpen(!sidebarOpen)}
+        onSettings={() => setShowSettings(true)}
+        activeTab={activeTab}
+        onSelectTab={setActiveTab}
+      />
 
       <div className="main-content">
         {/* Top toolbar */}
         <div className="main-toolbar">
-          {showSidebar && (
-            <button
-              className="hamburger-btn"
-              onClick={() => setSidebarOpen(!sidebarOpen)}
-              title="Toggle sidebar"
-            >
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
-                <path d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" />
-              </svg>
-            </button>
-          )}
+          <button
+            className="hamburger-btn"
+            onClick={() => setSidebarOpen(!sidebarOpen)}
+            title="Toggle sidebar"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" />
+            </svg>
+          </button>
 
           {/* Tab navigation */}
           <nav className="tab-nav">
@@ -161,6 +164,7 @@ export default function App() {
 
         {/* Tab content */}
         {activeTab === 'home' && <HomeTab />}
+        {activeTab === 'todo' && <TodoTab />}
 
         {activeTab === 'folders' && (
           <div className="main-body">
